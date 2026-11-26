@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071116">
+  <title>SkySync | Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="SkySync home"><span class="brand-mark">☁</span><span>Sky<span class="brand-cyan">Sync</span></span></a>
+    <div class="nav-label">General</div>
+    <nav class="nav-group" aria-label="Main navigation">
+      <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span>Overview</a>
+      <a class="nav-item" href="#files"><span class="nav-icon">☁</span>Storage <span class="nav-tail">›</span></a>
+      <a class="nav-item" href="#files"><span class="nav-icon">▤</span>File Management</a>
+      <a class="nav-item" href="#sharing"><span class="nav-icon">♧</span>Shared links</a>
+    </nav>
+    <div class="nav-label section-gap">Reports</div>
+    <nav class="nav-group" aria-label="Reports">
+      <a class="nav-item" href="#usage"><span class="nav-icon">▥</span>Storage Analytics</a>
+      <a class="nav-item" href="#files"><span class="nav-icon">⇩</span>Downloads</a>
+    </nav>
+    <div class="nav-label section-gap">Settings</div>
+    <nav class="nav-group">
+      <a class="nav-item" href="#help"><span class="nav-icon">ⓘ</span>Help &amp; Support</a>
+      <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span>Settings</a>
+    </nav>
+    <div class="sidebar-promo"><span class="promo-star">✦</span><strong>Your files, always in sync.</strong><span>Secure storage for the things that matter.</span><a href="#files">Explore storage <b>→</b></a></div>
+    <button class="nav-item logout" id="logoutButton"><span class="nav-icon">↪</span>Log Out</button>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Overview</h1></div>
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your files" aria-label="Search files"><kbd>/</kbd></label>
+      <div class="account-area"><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="account" id="accountButton"><span class="avatar avatar-you">S</span><span class="account-copy"><strong id="accountName">Guest account</strong><small id="accountEmail">Sign in to sync</small></span><span class="chevron">⌄</span></button></div>
+    </header>
+
+    <section class="overview-grid" aria-label="Storage overview">
+      <article class="panel usage-panel" id="usage">
+        <div class="panel-head"><div><p class="muted">Storage used</p><h2 id="storageUsed">0 <small>GB</small></h2></div><span class="period">YOUR PLAN <b>⌄</b></span></div>
+        <div class="usage-track"><span id="usageFill"></span></div>
+        <div class="usage-meta"><span id="storagePercent">0% used</span><span id="storageQuota">of 5 GB</span></div>
+        <div class="usage-breakdown"><div><span class="dot cyan"></span><span>My files</span><strong id="fileCount">0 files</strong></div><div><span class="dot lime"></span><span>Available</span><strong id="availableSpace">5 GB</strong></div></div>
+        <div class="sparkline" aria-hidden="true"><span style="height:25%"></span><span style="height:38%"></span><span style="height:32%"></span><span style="height:58%"></span><span style="height:44%"></span><span style="height:74%"></span><span style="height:62%"></span><span style="height:92%"></span><span style="height:68%"></span><span style="height:83%"></span><span style="height:58%"></span><span style="height:100%"></span></div>
+      </article>
+
+      <article class="panel quick-panel">
+        <div class="panel-head"><div><p class="muted">Quick access</p><h2>Recent files</h2></div><a class="text-link" href="#files">View all ↗</a></div>
+        <div class="quick-list" id="quickList"><div class="empty-small">Your latest files will appear here.</div></div>
+        <button class="upload-drop" id="dropZone"><span class="upload-cloud">↑</span><span><strong>Drop files to upload</strong><small>or <u>browse your device</u></small></span><input id="fileInput" type="file" multiple hidden></button>
+      </article>
+
+      <article class="panel shared-panel" id="sharing">
+        <div class="panel-head"><div><p class="muted">Collaboration</p><h2>Shared with you</h2></div><a class="text-link" href="#files">Manage ↗</a></div>
+        <div class="shared-visual"><span class="share-orbit orbit-one"></span><span class="share-orbit orbit-two"></span><span class="share-person p1">M</span><span class="share-person p2">J</span><span class="share-person p3">A</span><span class="share-person p4">K</span><span class="share-cloud">↗</span></div>
+        <div class="shared-caption"><strong>Share files securely</strong><span>Create links that expire when you choose.</span><button class="quiet-button" id="shareInfo">Learn about sharing <span>→</span></button></div>
+      </article>
+    </section>
+
+    <section class="content-grid" id="files">
+      <article class="panel files-panel">
+        <div class="panel-head files-head"><div><p class="muted">YOUR LIBRARY</p><h2>All files <span class="count-pill" id="fileCountPill">0</span></h2></div><div class="file-actions"><select id="sortSelect" aria-label="Sort files"><option value="created_at:desc">Newest first</option><option value="name:asc">Name A–Z</option><option value="size:desc">Largest first</option></select><button class="primary-button" id="uploadButton"><span>＋</span> Upload files</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>File size</th><th>Added</th><th class="action-col"></th></tr></thead><tbody id="filesBody"><tr><td colspan="4" class="empty-row">Sign in to see your files, or create an account to get started.</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="resultsLabel">Showing 0 files</span><div class="pagination"><button id="prevPage" aria-label="Previous page" disabled>←</button><span id="pageLabel">1 / 1</span><button id="nextPage" aria-label="Next page" disabled>→</button></div></div>
+      </article>
+
+      <aside class="panel activity-panel">
+        <div class="panel-head"><div><p class="muted">ACTIVITY</p><h2>Activity log</h2></div><button class="more-button" aria-label="More activity options">···</button></div>
+        <div class="activity-list" id="activityList"><div class="activity-empty">Activity appears as you upload, download, and share files.</div></div>
+        <div class="security-note"><span>✦</span><div><strong>Private by design</strong><small>Your files are only visible to you unless you share them.</small></div></div>
+      </aside>
+    </section>
+    <footer><span>SkySync <b>·</b> Mini Cloud Storage</span><span>Secure by design <i></i></span></footer>
+  </main>
+
+  <dialog id="authDialog" class="dialog">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <p class="eyebrow">WELCOME TO SKYSYNC</p><h2 id="authTitle">Sign in</h2><p class="dialog-subtitle">Keep your files close, wherever you work.</p>
+    <form id="authForm"><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="10" required autocomplete="current-password" placeholder="At least 10 characters"></label><button class="primary-button dialog-submit" type="submit">Continue <span>→</span></button></form>
+    <p class="auth-switch"><span id="authSwitchCopy">New to SkySync?</span> <button id="authSwitch" type="button">Create an account</button></p><p class="form-error" id="authError" role="alert"></p>
+  </dialog>
+  <dialog id="shareDialog" class="dialog"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form><p class="eyebrow">SECURE SHARING</p><h2>Share this file</h2><p class="dialog-subtitle" id="shareFileName"></p><label>Link expires<select id="shareExpiry"><option value="1">In 1 hour</option><option value="24" selected>In 24 hours</option><option value="72">In 3 days</option><option value="168">In 7 days</option></select></label><button class="primary-button dialog-submit" id="createShareButton">Create secure link <span>→</span></button><div class="share-result" id="shareResult"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
